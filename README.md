@@ -49,7 +49,7 @@ Exemplo de abertura:
 {"assetId":1,"title":"Inspeção do conjunto","description":"Ruído fora do padrão","priority":"High","assignedTo":"Equipe A"}
 ```
 
-Para concluir, envie `{"status":"Completed","failureCause":"Desgaste","actionTaken":"Substituição do rolamento"}` para o endpoint de estado. Apenas ordens em andamento podem ser concluídas; somente ordens abertas podem ser canceladas.
+Para concluir, envie `{"status":"Completed","failureCause":"Desgaste","actionTaken":"Substituição do rolamento"}` para o endpoint de estado. Apenas ordens em andamento podem ser concluídas; ordens abertas ou em andamento podem ser canceladas.
 
 ## Indicadores e limites
 
