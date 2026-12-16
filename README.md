@@ -56,3 +56,25 @@ Para concluir, envie `{"status":"Completed","failureCause":"Desgaste","actionTak
 - **MTTR:** média entre `startedAt` e `completedAt` das ordens concluídas no intervalo, em horas. Inclui apenas ordens corretivas com os dois horários.
 - **MTBF aproximado:** horas totais do intervalo dividido pelo número de ordens corretivas concluídas nele. Não substitui MTBF baseado em horas reais de operação do ativo.
 - Este MVP não inclui login/autorização, estoque de peças, calendário preventivo, auditoria imutável nem integração com PLC/SCADA. Use apenas dados fictícios; não exponha sem controles de segurança.
+
+## Próximos passos detalhados
+
+### Curto prazo
+1. Adicionar autenticação ASP.NET Core, papéis de técnico, planejador e supervisor e autorização por ação.
+2. Cobrir endpoints HTTP e persistência com testes de integração usando PostgreSQL/Testcontainers.
+3. Implementar histórico auditável de mudanças de status e responsáveis.
+4. Adicionar páginas para ativos individuais, ordens em atraso e histórico por equipamento.
+5. Melhorar MTBF usando horas reais de operação, paradas planejadas e contexto do ativo.
+
+### Médio prazo
+1. Criar estoque de peças, reservas, consumo por ordem e custo de intervenção.
+2. Implementar planos preventivos, calendários recorrentes e geração automática de ordens.
+3. Adicionar prioridades críticas, escalonamento, notas técnicas e anexos controlados.
+4. Introduzir aprovações, ordens programadas, despesas e relatórios gerenciais.
+5. Implementar filas para notificações, lembretes e relatórios assíncronos.
+
+### Operação e segurança
+- Usar migrations EF Core versionadas em vez de criação dinâmica apenas em desenvolvimento.
+- Separar dados por unidade/empresa e validar permissões em cada endpoint.
+- Não integrar PLC/SCADA antes de haver análise de risco e controles de segurança definidos.
+- Aplicar HTTPS, segredo gerenciado e política de backups antes de ambientes compartilhados.
