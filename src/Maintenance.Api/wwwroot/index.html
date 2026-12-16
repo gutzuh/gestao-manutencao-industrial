@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d22">
+  <title>Manutenção Industrial · CMMS</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142327;background:#f3f6f5;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0}.shell{max-width:1220px;margin:auto;padding:28px 22px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border-radius:14px;background:#0f766e;color:white;display:grid;place-items:center;font-size:23px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#56706e;text-transform:uppercase}.top h1{font-size:22px;margin:2px 0 0}.state{display:flex;align-items:center;gap:8px;color:#38645b;font-size:13px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#20a37a;box-shadow:0 0 0 4px #d9f3e9}.hero{background:linear-gradient(115deg,#102b2d,#185752);color:white;border-radius:22px;padding:27px 30px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 16px 36px #193b351c}.hero h2{font-size:24px;margin:6px 0}.hero p{color:#c3d9d4;margin:0;font-size:14px}.hero .eyebrow{color:#9ac8b9}.hero .stamp{font-size:12px;color:#c3d9d4;text-align:right}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.metric,.panel{background:white;border:1px solid #e3ebe8;border-radius:17px;box-shadow:0 5px 16px #132b2910}.metric{padding:18px 20px}.metric small{display:block;color:#637572;font-weight:650;font-size:12px}.metric strong{display:block;font-size:27px;margin:8px 0 2px;letter-spacing:-.04em}.metric span{font-size:11px;color:#81908d}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:15px;align-items:start}.panel{padding:20px;margin-bottom:15px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.sub{color:#73837f;font-size:12px;margin-top:4px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#73837f;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:11px 9px;border-bottom:1px solid #edf1ef}td{padding:12px 9px;border-bottom:1px solid #edf1ef}tr:last-child td{border-bottom:0}.pill{display:inline-flex;padding:5px 9px;border-radius:100px;background:#edf5f2;color:#35655b;font-size:11px;font-weight:750}.pill.high{background:#fff0e8;color:#ad4d28}.pill.open{background:#fff6dc;color:#956d15}.pill.progress{background:#e8f1ff;color:#3864a0}.action{border:0;background:#e8f4f0;color:#17675d;border-radius:9px;padding:7px 10px;font-weight:750;cursor:pointer}.action:hover{background:#d4ebe4}.forms{display:grid;gap:14px}.forms h4{margin:0 0 3px;font-size:14px}.form-block{padding:14px;border:1px solid #e8efec;border-radius:13px;background:#fbfcfc}.form-grid{display:grid;gap:9px;margin-top:10px}input,select,textarea{width:100%;font:inherit;font-size:13px;border:1px solid #dce5e1;border-radius:9px;padding:10px 11px;background:white;color:#1c302d}textarea{min-height:68px;resize:vertical}.primary{border:0;border-radius:10px;padding:10px 13px;background:#0f766e;color:white;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.primary:hover{background:#0b625c}.primary:disabled{opacity:.55;cursor:wait}.notice{font-size:12px;color:#657774;min-height:16px}.empty{color:#85938f;text-align:center;padding:22px}.foot{color:#85938f;text-align:center;font-size:11px;margin-top:16px}@media(max-width:850px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:18px 13px 36px}.hero{padding:21px;align-items:flex-start;flex-direction:column}.hero .stamp{text-align:left}.metrics{gap:9px}.metric{padding:14px}.metric strong{font-size:23px}.top h1{font-size:19px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="mark">⌁</div><div><div class="eyebrow">Operations · CMMS</div><h1>Manutenção Industrial</h1></div></div>
+      <div class="state"><i class="dot"></i><span id="connection">Conectando à API</span></div>
+    </header>
+    <section class="hero"><div><div class="eyebrow">Painel operacional</div><h2>Ativos sob controle.</h2><p>Acompanhe intervenções e organize a rotina da equipe.</p></div><div class="stamp">Ambiente demonstrativo<br><span id="today"></span></div></section>
+    <section class="metrics">
+      <article class="metric"><small>Ativos cadastrados</small><strong id="asset-count">—</strong><span>equipamentos no cadastro</span></article>
+      <article class="metric"><small>Ordens abertas</small><strong id="open-count">—</strong><span>aguardando início ou ação</span></article>
+      <article class="metric"><small>Em andamento</small><strong id="progress-count">—</strong><span>intervenções iniciadas</span></article>
+      <article class="metric"><small>MTTR · 30 dias</small><strong id="mttr">—</strong><span>horas médias até conclusão</span></article>
+    </section>
+    <div class="layout">
+      <section>
+        <article class="panel"><div class="panel-head"><div><h3>Ordens de serviço</h3><div class="sub">Acompanhe e avance o ciclo de vida</div></div><button class="action" id="refresh">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Ativo / ordem</th><th>Prioridade</th><th>Responsável</th><th>Status</th><th>Ação</th></tr></thead><tbody id="orders"><tr><td colspan="5" class="empty">Carregando ordens…</td></tr></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Cadastro de ativos</h3><div class="sub">Equipamentos e criticidade operacional</div></div></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Equipamento</th><th>Local</th><th>Criticidade</th></tr></thead><tbody id="assets"><tr><td colspan="4" class="empty">Carregando ativos…</td></tr></tbody></table></div></article>
+      </section>
+      <aside class="panel"><div class="panel-head"><div><h3>Ações rápidas</h3><div class="sub">Registre atividades da operação</div></div></div><div class="forms">
+        <form class="form-block" id="asset-form"><h4>Novo ativo</h4><div class="form-grid"><input name="code" placeholder="Código · ex. MTR-004" required maxlength="40"><input name="name" placeholder="Nome do equipamento" required maxlength="160"><input name="location" placeholder="Localização" required maxlength="160"><select name="criticality"><option>Medium</option><option>High</option><option>Low</option></select><button class="primary">Cadastrar ativo</button></div></form>
+        <form class="form-block" id="order-form"><h4>Abrir ordem de serviço</h4><div class="form-grid"><select name="assetId" id="asset-select" required></select><input name="title" placeholder="Título da intervenção" required maxlength="160"><textarea name="description" placeholder="Descreva a falha observada" required maxlength="2000"></textarea><select name="priority"><option>Medium</option><option>High</option><option>Critical</option><option>Low</option></select><input name="assignedTo" placeholder="Equipe responsável" value="Unassigned" maxlength="120"><button class="primary">Criar ordem</button></div></form><div class="notice" id="notice" role="status"></div>
+      </div></aside>
+    </div>
+    <footer class="foot">MVP de demonstração · Não conectado a sistemas de controle industrial</footer>
+  </main>
+<script>
+  const api = async (path, options = {}) => { const response = await fetch(path, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } }); const body = await response.json().catch(() => ({})); if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`); return body; };
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const badge = (value) => { const cls = value === 'High' || value === 'Critical' ? 'high' : value === 'Open' ? 'open' : value === 'InProgress' ? 'progress' : ''; return `<span class="pill ${cls}">${esc(value)}</span>`; };
+  const setNotice = (message, failed = false) => { const node = document.querySelector('#notice'); node.textContent = message; node.style.color = failed ? '#ad4d28' : '#17675d'; };
+  async function load() {
+    try {
+      const [assets, orders, metrics] = await Promise.all([api('/api/assets'), api('/api/work-orders'), api('/api/metrics')]);
+      document.querySelector('#connection').textContent = 'API conectada';
+      document.querySelector('#asset-count').textContent = assets.length;
+      document.querySelector('#open-count').textContent = orders.filter(o => o.status === 'Open').length;
+      document.querySelector('#progress-count').textContent = orders.filter(o => o.status === 'InProgress').length;
+      document.querySelector('#mttr').textContent = metrics.mttrHours == null ? '—' : `${metrics.mttrHours}h`;
+      document.querySelector('#assets').innerHTML = assets.map(a => `<tr><td><strong>${esc(a.code)}</strong></td><td>${esc(a.name)}</td><td>${esc(a.location)}</td><td>${badge(a.criticality)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Nenhum ativo cadastrado.</td></tr>';
+      document.querySelector('#asset-select').innerHTML = assets.map(a => `<option value="${a.id}">${esc(a.code)} · ${esc(a.name)}</option>`).join('');
+      document.querySelector('#orders').innerHTML = orders.map(o => `<tr><td><strong>${esc(o.assetCode || `Ativo ${o.assetId}`)}</strong><div class="sub">${esc(o.title)}</div></td><td>${badge(o.priority)}</td><td>${esc(o.assignedTo)}</td><td>${badge(o.status)}</td><td>${o.status === 'Open' ? `<button class="action" data-start="${o.id}">Iniciar</button>` : o.status === 'InProgress' ? `<button class="action" data-finish="${o.id}">Concluir</button>` : '—'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nenhuma ordem de serviço.</td></tr>';
+      document.querySelectorAll('[data-start]').forEach(button => button.onclick = () => advance(button.dataset.start, { status: 'InProgress' }));
+      document.querySelectorAll('[data-finish]').forEach(button => button.onclick = () => { const failureCause = prompt('Causa da falha:'); if (!failureCause) return; const actionTaken = prompt('Ação executada:'); if (!actionTaken) return; advance(button.dataset.finish, { status: 'Completed', failureCause, actionTaken }); });
+    } catch (error) { document.querySelector('#connection').textContent = 'API indisponível'; setNotice(error.message, true); }
+  }
+  async function advance(id, data) { try { await api(`/api/work-orders/${id}/status`, { method: 'PATCH', body: JSON.stringify(data) }); setNotice('Ordem atualizada.'); await load(); } catch (error) { setNotice(error.message, true); } }
+  document.querySelector('#asset-form').addEventListener('submit', async event => { event.preventDefault(); const form = Object.fromEntries(new FormData(event.currentTarget)); try { await api('/api/assets', { method: 'POST', body: JSON.stringify(form) }); event.currentTarget.reset(); setNotice('Ativo cadastrado.'); await load(); } catch (error) { setNotice(error.message, true); } });
+  document.querySelector('#order-form').addEventListener('submit', async event => { event.preventDefault(); const form = Object.fromEntries(new FormData(event.currentTarget)); form.assetId = Number(form.assetId); try { await api('/api/work-orders', { method: 'POST', body: JSON.stringify(form) }); event.currentTarget.reset(); setNotice('Ordem criada.'); await load(); } catch (error) { setNotice(error.message, true); } });
+  document.querySelector('#refresh').addEventListener('click', load);
+  document.querySelector('#today').textContent = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(new Date());
+  load();
+</script>
+</body>
+</html>
